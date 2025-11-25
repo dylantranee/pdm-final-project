@@ -1,0 +1,41 @@
+@startuml
+
+class Employee {
+  - String employeeID
+  - String firstName
+  - String lastName
+  - LocalDate dateOfBirth
+  - String gender
+}
+
+class Department {
+  - String departmentID
+  - String departmentName
+}
+
+class EmploymentContract {
+  - Integer contractID
+  - String jobTitle
+  - BigDecimal baseSalary
+  - LocalDate startDate
+  - String status
+}
+
+class Payroll {
+  - Integer payrollID
+}
+
+class PayrollPeriod {
+  - Integer periodID
+  - String periodName
+  - LocalDate startDate
+  - LocalDate endDate
+}
+
+' Relationships
+Employee "0..*" -- "1" Department : belongs to >
+EmploymentContract "0..*" -- "1" Employee : signed by >
+Payroll "0..*" -- "1" EmploymentContract : generated from >
+Payroll "0..*" -- "1" PayrollPeriod : belongs to >
+
+@enduml
