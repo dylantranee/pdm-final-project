@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import api from '../api/axios';
-import DataTable from '../components/DataTable';
+import EnhancedDataTable from '../components/EnhancedDataTable';
 
 const Payments = () => {
     const [payments, setPayments] = useState([]);
@@ -21,19 +21,38 @@ const Payments = () => {
     }, []);
 
     const columns = [
-        { header: 'ID', accessor: 'paymentID' },
-        { header: 'Payroll ID', render: (row) => row.payroll?.payrollID },
-        { header: 'Payment Date', accessor: 'paymentDate' },
-        { header: 'Status', render: (row) => (
-            <span className={`px-2 inline-flex text-xs leading-5 font-semibold rounded-full ${
-                row.status === 'Paid' ? 'bg-green-100 text-green-800' : 'bg-yellow-100 text-yellow-800'
-            }`}>
-                {row.status}
-            </span>
-        )}
+        {
+            accessorKey: 'paymentID',
+            header: 'ID',
+            enableSorting: true,
+        },
+        {
+            id: 'payrollID',
+            header: 'Payroll ID',
+            accessorFn: (row) => row.payroll?.payrollID,
+            cell: ({ row }) => row.original.payroll?.payrollID,
+            enableSorting: true,
+        },
+        {
+            accessorKey: 'paymentDate',
+            header: 'Payment Date',
+            enableSorting: true,
+        },
+        {
+            accessorKey: 'status',
+            header: 'Status',
+            cell: ({ row }) => (
+                <span className={`px-2 inline-flex text-xs leading-5 font-semibold rounded-full ${
+                    row.original.status === 'Paid' ? 'bg-green-100 text-green-800' : 'bg-yellow-100 text-yellow-800'
+                }`}>
+                    {row.original.status}
+                </span>
+            ),
+            enableSorting: true,
+        },
     ];
 
-    return <DataTable title="Payments" columns={columns} data={payments} loading={loading} />;
+    return <EnhancedDataTable title="Payments" columns={columns} data={payments} loading={loading} />;
 };
 
 export default Payments;

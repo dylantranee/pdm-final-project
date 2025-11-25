@@ -7,13 +7,11 @@ const Layout = () => {
     const navItems = [
         { path: '/', label: 'Dashboard' },
         { path: '/employees', label: 'Employees' },
-        { path: '/departments', label: 'Departments' },
         { path: '/contracts', label: 'Contracts' },
         { path: '/payrolls', label: 'Payrolls' },
         { path: '/periods', label: 'Periods' },
         { path: '/payments', label: 'Payments' },
-        { path: '/earning-types', label: 'Earnings' },
-        { path: '/deduction-types', label: 'Deductions' },
+        { path: '/settings', label: 'Settings', icon: '⚙️' },
     ];
 
     return (
@@ -27,9 +25,12 @@ const Layout = () => {
                                 key={item.path}
                                 to={item.path}
                                 className={`text-sm font-medium transition-colors hover:text-accent whitespace-nowrap ${
-                                    location.pathname === item.path ? 'text-accent' : 'text-slate-300'
+                                    location.pathname === item.path || location.pathname.startsWith(item.path + '/') 
+                                        ? 'text-accent' 
+                                        : 'text-slate-300'
                                 }`}
                             >
+                                {item.icon && <span className="mr-1">{item.icon}</span>}
                                 {item.label}
                             </Link>
                         ))}

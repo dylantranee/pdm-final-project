@@ -10,7 +10,7 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/api/payrolls")
-@CrossOrigin(origins = "http://localhost:5174")
+@CrossOrigin(origins = "*")
 public class PayrollController {
 
 	@Autowired
@@ -37,5 +37,10 @@ public class PayrollController {
 	public ResponseEntity<Void> deletePayroll(@PathVariable Integer id) {
 		payrollService.deletePayroll(id);
 		return ResponseEntity.ok().build();
+	}
+
+	@PostMapping("/{id}/process")
+	public ResponseEntity<Payroll> processPayroll(@PathVariable Integer id) {
+		return ResponseEntity.ok(payrollService.processPayroll(id));
 	}
 }

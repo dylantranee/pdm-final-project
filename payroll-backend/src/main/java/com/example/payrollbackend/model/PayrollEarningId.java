@@ -25,4 +25,19 @@ public class PayrollEarningId implements Serializable {
 	public void setEarningTypeID(Integer earningTypeID) {
 		this.earningTypeID = earningTypeID;
 	}
+
+	@Override
+	public boolean equals(Object o) {
+		if (this == o)
+			return true;
+		if (o == null || getClass() != o.getClass())
+			return false;
+		PayrollEarningId that = (PayrollEarningId) o;
+		return payrollID.equals(that.payrollID) && earningTypeID.equals(that.earningTypeID);
+	}
+
+	@Override
+	public int hashCode() {
+		return java.util.Objects.hash(payrollID, earningTypeID);
+	}
 }

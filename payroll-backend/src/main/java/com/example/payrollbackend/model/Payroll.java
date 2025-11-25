@@ -2,6 +2,7 @@ package com.example.payrollbackend.model;
 
 import jakarta.persistence.*;
 import lombok.Data;
+import java.math.BigDecimal;
 
 @Entity
 @Data
@@ -19,6 +20,39 @@ public class Payroll {
 	@ManyToOne
 	@JoinColumn(name = "periodID")
 	private PayrollPeriod period;
+
+	@Column(name = "grossPay")
+	private BigDecimal grossPay;
+
+	@Column(name = "totalDeductions")
+	private BigDecimal totalDeductions;
+
+	@Column(name = "netPay")
+	private BigDecimal netPay;
+
+	public BigDecimal getGrossPay() {
+		return grossPay;
+	}
+
+	public void setGrossPay(BigDecimal grossPay) {
+		this.grossPay = grossPay;
+	}
+
+	public BigDecimal getTotalDeductions() {
+		return totalDeductions;
+	}
+
+	public void setTotalDeductions(BigDecimal totalDeductions) {
+		this.totalDeductions = totalDeductions;
+	}
+
+	public BigDecimal getNetPay() {
+		return netPay;
+	}
+
+	public void setNetPay(BigDecimal netPay) {
+		this.netPay = netPay;
+	}
 
 	public Integer getPayrollID() {
 		return payrollID;

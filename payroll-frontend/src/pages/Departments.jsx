@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import api from '../api/axios';
-import DataTable from '../components/DataTable';
+import EnhancedDataTable from '../components/EnhancedDataTable';
 
 const Departments = () => {
     const [departments, setDepartments] = useState([]);
@@ -21,11 +21,19 @@ const Departments = () => {
     }, []);
 
     const columns = [
-        { header: 'ID', accessor: 'departmentID' },
-        { header: 'Name', accessor: 'departmentName' },
+        {
+            accessorKey: 'departmentID',
+            header: 'ID',
+            enableSorting: true,
+        },
+        {
+            accessorKey: 'departmentName',
+            header: 'Name',
+            enableSorting: true,
+        },
     ];
 
-    return <DataTable title="Departments" columns={columns} data={departments} loading={loading} onAdd={() => {}} />;
+    return <EnhancedDataTable title="Departments" columns={columns} data={departments} loading={loading} onAdd={() => {}} />;
 };
 
 export default Departments;

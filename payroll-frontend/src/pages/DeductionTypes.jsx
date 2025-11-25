@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import api from '../api/axios';
-import DataTable from '../components/DataTable';
+import EnhancedDataTable from '../components/EnhancedDataTable';
 
 const DeductionTypes = () => {
     const [types, setTypes] = useState([]);
@@ -21,12 +21,25 @@ const DeductionTypes = () => {
     }, []);
 
     const columns = [
-        { header: 'ID', accessor: 'deductionTypeID' },
-        { header: 'Name', accessor: 'deductionName' },
-        { header: 'Pre-Tax', render: (row) => row.isPreTax ? 'Yes' : 'No' },
+        {
+            accessorKey: 'deductionTypeID',
+            header: 'ID',
+            enableSorting: true,
+        },
+        {
+            accessorKey: 'deductionName',
+            header: 'Name',
+            enableSorting: true,
+        },
+        {
+            accessorKey: 'isPreTax',
+            header: 'Pre-Tax',
+            cell: ({ row }) => row.original.isPreTax ? 'Yes' : 'No',
+            enableSorting: true,
+        },
     ];
 
-    return <DataTable title="Deduction Types" columns={columns} data={types} loading={loading} />;
+    return <EnhancedDataTable title="Deduction Types" columns={columns} data={types} loading={loading} />;
 };
 
 export default DeductionTypes;

@@ -1,15 +1,14 @@
 import React from 'react';
-import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import Layout from './components/Layout';
 import Dashboard from './pages/Dashboard';
 import Employees from './pages/Employees';
-import Departments from './pages/Departments';
+import EmployeeProfile from './pages/EmployeeProfile';
 import Payrolls from './pages/Payrolls';
 import Contracts from './pages/Contracts';
 import Periods from './pages/Periods';
 import Payments from './pages/Payments';
-import EarningTypes from './pages/EarningTypes';
-import DeductionTypes from './pages/DeductionTypes';
+import Settings from './pages/Settings';
 
 function App() {
   return (
@@ -18,13 +17,17 @@ function App() {
         <Route path="/" element={<Layout />}>
           <Route index element={<Dashboard />} />
           <Route path="employees" element={<Employees />} />
-          <Route path="departments" element={<Departments />} />
+          <Route path="employees/:id" element={<EmployeeProfile />} />
           <Route path="contracts" element={<Contracts />} />
           <Route path="payrolls" element={<Payrolls />} />
           <Route path="periods" element={<Periods />} />
           <Route path="payments" element={<Payments />} />
-          <Route path="earning-types" element={<EarningTypes />} />
-          <Route path="deduction-types" element={<DeductionTypes />} />
+          <Route path="settings" element={<Settings />} />
+          
+          {/* Redirects for backward compatibility */}
+          <Route path="departments" element={<Navigate to="/settings" replace />} />
+          <Route path="earning-types" element={<Navigate to="/settings" replace />} />
+          <Route path="deduction-types" element={<Navigate to="/settings" replace />} />
         </Route>
       </Routes>
     </BrowserRouter>
