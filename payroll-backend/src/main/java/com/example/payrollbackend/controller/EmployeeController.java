@@ -33,6 +33,16 @@ public class EmployeeController {
 		return employeeService.saveEmployee(employee);
 	}
 
+	@PutMapping("/{id}")
+	public ResponseEntity<Employee> updateEmployee(@PathVariable String id, @RequestBody Employee employee) {
+		return employeeService.getEmployeeById(id)
+				.map(existingEmployee -> {
+					employee.setEmployeeID(id);
+					return ResponseEntity.ok(employeeService.saveEmployee(employee));
+				})
+				.orElse(ResponseEntity.notFound().build());
+	}
+
 	@DeleteMapping("/{id}")
 	public ResponseEntity<Void> deleteEmployee(@PathVariable String id) {
 		employeeService.deleteEmployee(id);

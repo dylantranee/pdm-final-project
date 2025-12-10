@@ -33,6 +33,16 @@ public class EarningTypeController {
 		return service.saveEarningType(earningType);
 	}
 
+	@PutMapping("/{id}")
+	public ResponseEntity<EarningType> updateEarningType(@PathVariable Integer id, @RequestBody EarningType earningType) {
+		return service.getEarningTypeById(id)
+				.map(existing -> {
+					earningType.setEarningTypeID(id);
+					return ResponseEntity.ok(service.saveEarningType(earningType));
+				})
+				.orElse(ResponseEntity.notFound().build());
+	}
+
 	@DeleteMapping("/{id}")
 	public ResponseEntity<Void> deleteEarningType(@PathVariable Integer id) {
 		service.deleteEarningType(id);

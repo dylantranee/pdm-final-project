@@ -33,6 +33,16 @@ public class DepartmentController {
 		return departmentService.saveDepartment(department);
 	}
 
+	@PutMapping("/{id}")
+	public ResponseEntity<Department> updateDepartment(@PathVariable String id, @RequestBody Department department) {
+		return departmentService.getDepartmentById(id)
+				.map(existing -> {
+					department.setDepartmentID(id);
+					return ResponseEntity.ok(departmentService.saveDepartment(department));
+				})
+				.orElse(ResponseEntity.notFound().build());
+	}
+
 	@DeleteMapping("/{id}")
 	public ResponseEntity<Void> deleteDepartment(@PathVariable String id) {
 		departmentService.deleteDepartment(id);

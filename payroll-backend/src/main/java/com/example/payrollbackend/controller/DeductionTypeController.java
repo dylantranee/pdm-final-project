@@ -33,6 +33,17 @@ public class DeductionTypeController {
 		return service.saveDeductionType(deductionType);
 	}
 
+	@PutMapping("/{id}")
+	public ResponseEntity<DeductionType> updateDeductionType(@PathVariable Integer id,
+			@RequestBody DeductionType deductionType) {
+		return service.getDeductionTypeById(id)
+				.map(existing -> {
+					deductionType.setDeductionTypeID(id);
+					return ResponseEntity.ok(service.saveDeductionType(deductionType));
+				})
+				.orElse(ResponseEntity.notFound().build());
+	}
+
 	@DeleteMapping("/{id}")
 	public ResponseEntity<Void> deleteDeductionType(@PathVariable Integer id) {
 		service.deleteDeductionType(id);

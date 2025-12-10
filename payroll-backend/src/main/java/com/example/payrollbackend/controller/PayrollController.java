@@ -29,8 +29,27 @@ public class PayrollController {
 	}
 
 	@PostMapping
-	public Payroll createPayroll(@RequestBody Payroll payroll) {
-		return payrollService.savePayroll(payroll);
+	public ResponseEntity<Integer> createPayroll(@RequestBody Payroll payroll) {
+		Integer contractId = (payroll.getContract() != null) ? payroll.getContract().getContractID() : null;
+		Integer periodId = (payroll.getPeriod() != null) ? payroll.getPeriod().getPeriodID() : null;
+
+		if (contractId == null || periodId == null) {
+			throw new RuntimeException("Contract ID and Period ID are required");
+		}
+
+		Payroll saved = payrollService.createPayroll(contractId, periodId, payroll.getGrossPay(),
+				payroll.getTotalDeductions(), payroll.getNetPay());
+		return ResponseEntity.ok(saved.getPayrollID());
+	}
+
+	@PutMapping("/{id}")
+	public ResponseEntity<Payroll> updatePayroll(@PathVariable Integer id, @RequestBody Payroll payroll) {
+		return payrollService.getPayrollById(id)
+				.map(existing -> {
+					payroll.setPayrollID(id);
+					return ResponseEntity.ok(payrollService.savePayroll(payroll));
+				})
+				.orElse(ResponseEntity.notFound().build());
 	}
 
 	@DeleteMapping("/{id}")
@@ -40,7 +59,8 @@ public class PayrollController {
 	}
 
 	@PostMapping("/{id}/process")
-	public ResponseEntity<Payroll> processPayroll(@PathVariable Integer id) {
-		return ResponseEntity.ok(payrollService.processPayroll(id));
+	public ResponseEntity<Void> processPayroll(@PathVariable Integer id) {
+		payrollService.processPayroll(id);
+		return ResponseEntity.ok().build();
 	}
 }

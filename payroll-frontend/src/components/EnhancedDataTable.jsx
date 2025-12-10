@@ -8,8 +8,8 @@ import {
     flexRender,
 } from '@tanstack/react-table';
 
-const EnhancedDataTable = ({ columns, data, loading, onAdd, title }) => {
-    const [sorting, setSorting] = useState([]);
+const EnhancedDataTable = ({ columns, data, loading, onAdd, title, initialSorting = [] }) => {
+    const [sorting, setSorting] = useState(initialSorting);
     const [globalFilter, setGlobalFilter] = useState('');
     const [pagination, setPagination] = useState({
         pageIndex: 0,

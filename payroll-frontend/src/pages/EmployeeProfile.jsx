@@ -58,19 +58,27 @@ const EmployeeProfile = () => {
     return (
         <div>
             {/* Header */}
-            <div className="mb-6">
+            <div className="mb-6 flex justify-between items-start">
+                <div>
+                    <button
+                        onClick={() => navigate('/employees')}
+                        className="text-accent hover:underline mb-2 flex items-center gap-1"
+                    >
+                        ← Back to Employees
+                    </button>
+                    <h1 className="text-3xl font-bold text-secondary">
+                        {employee.firstName} {employee.middleName || ''} {employee.lastName}
+                    </h1>
+                    <p className="text-slate-600 mt-1">
+                        Employee ID: {employee.employeeID} • {employee.department?.departmentName || 'No Department'}
+                    </p>
+                </div>
                 <button
-                    onClick={() => navigate('/employees')}
-                    className="text-accent hover:underline mb-2 flex items-center gap-1"
+                    onClick={() => navigate(`/employees/${id}/edit`)}
+                    className="bg-accent text-white px-4 py-2 rounded hover:bg-blue-600 transition"
                 >
-                    ← Back to Employees
+                    Edit Profile
                 </button>
-                <h1 className="text-3xl font-bold text-secondary">
-                    {employee.firstName} {employee.middleName || ''} {employee.lastName}
-                </h1>
-                <p className="text-slate-600 mt-1">
-                    Employee ID: {employee.employeeID} • {employee.department?.departmentName || 'No Department'}
-                </p>
             </div>
 
             {/* Tabs */}

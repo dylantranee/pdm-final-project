@@ -33,6 +33,16 @@ public class PaymentController {
 		return service.savePayment(payment);
 	}
 
+	@PutMapping("/{id}")
+	public ResponseEntity<Payment> updatePayment(@PathVariable Integer id, @RequestBody Payment payment) {
+		return service.getPaymentById(id)
+				.map(existing -> {
+					payment.setPaymentID(id);
+					return ResponseEntity.ok(service.savePayment(payment));
+				})
+				.orElse(ResponseEntity.notFound().build());
+	}
+
 	@DeleteMapping("/{id}")
 	public ResponseEntity<Void> deletePayment(@PathVariable Integer id) {
 		service.deletePayment(id);

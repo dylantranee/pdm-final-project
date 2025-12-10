@@ -5,14 +5,12 @@ com/example/payrollbackend/repository/PayrollEarningRepository.class
 com/example/payrollbackend/service/EarningTypeService.class
 com/example/payrollbackend/service/DepartmentService.class
 com/example/payrollbackend/repository/EmploymentContractRepository.class
-com/example/payrollbackend/service/PayrollService.class
 com/example/payrollbackend/PayrollBackendApplication.class
 com/example/payrollbackend/model/Employee.class
 com/example/payrollbackend/service/DeductionTypeService.class
 com/example/payrollbackend/repository/EarningTypeRepository.class
 com/example/payrollbackend/controller/EarningTypeController.class
 com/example/payrollbackend/controller/PaymentController.class
-com/example/payrollbackend/controller/PayrollController.class
 com/example/payrollbackend/model/PayrollDeductionId.class
 com/example/payrollbackend/repository/DepartmentRepository.class
 com/example/payrollbackend/model/Payroll.class

@@ -10,7 +10,7 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/api/contracts")
-@CrossOrigin(origins = "http://localhost:5174")
+@CrossOrigin(origins = "http://localhost:5173")
 public class EmploymentContractController {
 
 	@Autowired
@@ -31,6 +31,17 @@ public class EmploymentContractController {
 	@PostMapping
 	public EmploymentContract createContract(@RequestBody EmploymentContract contract) {
 		return service.saveContract(contract);
+	}
+
+	@PutMapping("/{id}")
+	public ResponseEntity<EmploymentContract> updateContract(@PathVariable Integer id,
+			@RequestBody EmploymentContract contract) {
+		return service.getContractById(id)
+				.map(existingContract -> {
+					contract.setContractID(id);
+					return ResponseEntity.ok(service.saveContract(contract));
+				})
+				.orElse(ResponseEntity.notFound().build());
 	}
 
 	@DeleteMapping("/{id}")

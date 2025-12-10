@@ -27,6 +27,10 @@ public class PayrollService {
 	private com.example.payrollbackend.repository.EarningTypeRepository earningTypeRepository;
 	@Autowired
 	private com.example.payrollbackend.repository.DeductionTypeRepository deductionTypeRepository;
+	@Autowired
+	private com.example.payrollbackend.repository.EmploymentContractRepository contractRepository;
+	@Autowired
+	private com.example.payrollbackend.repository.PayrollPeriodRepository periodRepository;
 
 	public List<Payroll> getAllPayrolls() {
 		return payrollRepository.findAll();
@@ -67,19 +71,32 @@ public class PayrollService {
 
 			// 2. Add Base Salary Earning
 			PayrollEarning earning = new PayrollEarning();
+
+			// Fetch and set EarningType by Name ("Base Salary")
+			EarningType earningType = earningTypeRepository.findByEarningName("Base Salary")
+					.orElseThrow(
+							() -> new RuntimeException("EarningType 'Base Salary' not found. Please ensure it exists in settings."));
+
 			PayrollEarningId earningId = new PayrollEarningId();
 			earningId.setPayrollID(payrollId);
-			earningId.setEarningTypeID(1); // Assuming 1 is Base Salary
+			earningId.setEarningTypeID(earningType.getEarningTypeID());
 			earning.setId(earningId);
 			earning.setPayroll(payroll);
-			// Fetch and set EarningType
-			EarningType earningType = earningTypeRepository.findById(1)
-					.orElseThrow(() -> new RuntimeException("EarningType 1 not found"));
 			earning.setEarningType(earningType);
 
 			BigDecimal amount = BigDecimal.ZERO;
+
+			// Safety check for Contract
+			if (payroll.getContract() == null) {
+				throw new RuntimeException("No contract found for this employee/payroll. Cannot calculate base salary.");
+			}
+
 			String payBasis = payroll.getContract().getPayBasis();
 			BigDecimal baseSalary = payroll.getContract().getBaseSalary();
+
+			if (baseSalary == null) {
+				baseSalary = BigDecimal.ZERO; // Or throw error
+			}
 
 			if ("Annual".equalsIgnoreCase(payBasis)) {
 				amount = baseSalary.divide(new BigDecimal(12), 2, RoundingMode.HALF_UP);
@@ -103,14 +120,17 @@ public class PayrollService {
 
 			// 3. Add Tax Deduction (Flat 10%)
 			PayrollDeduction deduction = new PayrollDeduction();
+
+			// Fetch and set DeductionType by Name ("Tax")
+			DeductionType deductionType = deductionTypeRepository.findByDeductionName("Tax")
+					.orElseThrow(
+							() -> new RuntimeException("DeductionType 'Tax' not found. Please ensure it exists in settings."));
+
 			PayrollDeductionId deductionId = new PayrollDeductionId();
 			deductionId.setPayrollID(payrollId);
-			deductionId.setDeductionTypeID(1); // Assuming 1 is Tax
+			deductionId.setDeductionTypeID(deductionType.getDeductionTypeID());
 			deduction.setId(deductionId);
 			deduction.setPayroll(payroll);
-			// Fetch and set DeductionType
-			DeductionType deductionType = deductionTypeRepository.findById(1)
-					.orElseThrow(() -> new RuntimeException("DeductionType 1 not found"));
 			deduction.setDeductionType(deductionType);
 
 			deduction.setAmount(earning.getAmount().multiply(new BigDecimal("0.10")));
@@ -148,5 +168,31 @@ public class PayrollService {
 
 		payrollRepository.save(payroll);
 		System.out.println("Saved totals - Gross: " + gross + ", Net: " + payroll.getNetPay());
+	}
+
+	@Transactional
+	public Payroll createPayroll(Integer contractId, Integer periodId, BigDecimal grossPay, BigDecimal totalDeductions,
+			BigDecimal netPay) {
+		try {
+			EmploymentContract contract = contractRepository.findById(contractId)
+					.orElseThrow(() -> new RuntimeException("Contract not found"));
+			PayrollPeriod period = periodRepository.findById(periodId)
+					.orElseThrow(() -> new RuntimeException("Period not found"));
+
+			Payroll payroll = new Payroll();
+			payroll.setContract(contract);
+			payroll.setPeriod(period);
+			payroll.setGrossPay(grossPay != null ? grossPay : BigDecimal.ZERO);
+			payroll.setTotalDeductions(totalDeductions != null ? totalDeductions : BigDecimal.ZERO);
+			payroll.setNetPay(netPay != null ? netPay : BigDecimal.ZERO);
+
+			// Set default status if needed
+			payroll.setStatus("Draft");
+
+			return payrollRepository.save(payroll);
+		} catch (Exception e) {
+			e.printStackTrace();
+			throw new RuntimeException("Error creating payroll: " + e.getMessage());
+		}
 	}
 }

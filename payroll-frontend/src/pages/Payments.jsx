@@ -1,8 +1,10 @@
 import React, { useEffect, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import api from '../api/axios';
 import EnhancedDataTable from '../components/EnhancedDataTable';
 
 const Payments = () => {
+    const navigate = useNavigate();
     const [payments, setPayments] = useState([]);
     const [loading, setLoading] = useState(true);
 
@@ -19,6 +21,18 @@ const Payments = () => {
         };
         fetchPayments();
     }, []);
+
+    const handleDelete = async (id) => {
+        if (window.confirm('Are you sure you want to delete this payment record?')) {
+            try {
+                await api.delete(`/payments/${id}`);
+                setPayments(payments.filter((p) => p.paymentID !== id));
+            } catch (error) {
+                console.error('Error deleting payment:', error);
+                alert('Failed to delete payment.');
+            }
+        }
+    };
 
     const columns = [
         {
@@ -50,9 +64,38 @@ const Payments = () => {
             ),
             enableSorting: true,
         },
+        {
+            id: 'actions',
+            header: 'Actions',
+            cell: ({ row }) => (
+                <div className="flex gap-2">
+                    <button
+                        onClick={() => navigate(`/payments/${row.original.paymentID}/edit`)}
+                        className="text-blue-600 hover:text-blue-900 text-sm font-medium"
+                    >
+                        Edit
+                    </button>
+                    <button
+                        onClick={() => handleDelete(row.original.paymentID)}
+                        className="text-red-600 hover:text-red-900 text-sm font-medium"
+                    >
+                        Delete
+                    </button>
+                </div>
+            ),
+            enableSorting: false,
+        },
     ];
 
-    return <EnhancedDataTable title="Payments" columns={columns} data={payments} loading={loading} />;
+    return (
+        <EnhancedDataTable 
+            title="Payments" 
+            columns={columns} 
+            data={payments} 
+            loading={loading} 
+            onAdd={() => navigate('/payments/new')}
+        />
+    );
 };
 
 export default Payments;

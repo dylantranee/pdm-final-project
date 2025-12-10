@@ -1,8 +1,10 @@
 import React, { useEffect, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import api from '../api/axios';
 import DataTable from '../components/DataTable';
 
 const Contracts = () => {
+    const navigate = useNavigate();
     const [contracts, setContracts] = useState([]);
     const [loading, setLoading] = useState(true);
 
@@ -20,6 +22,18 @@ const Contracts = () => {
         fetchContracts();
     }, []);
 
+    const handleDelete = async (id) => {
+        if (window.confirm('Are you sure you want to delete this contract?')) {
+            try {
+                await api.delete(`/contracts/${id}`);
+                setContracts(contracts.filter((c) => c.contractID !== id));
+            } catch (error) {
+                console.error('Error deleting contract:', error);
+                alert('Failed to delete contract.');
+            }
+        }
+    };
+
     const columns = [
         { header: 'ID', accessor: 'contractID' },
         { header: 'Employee', render: (row) => `${row.employee?.firstName} ${row.employee?.lastName}` },
@@ -33,10 +47,34 @@ const Contracts = () => {
             }`}>
                 {row.status}
             </span>
+        )},
+        { header: 'Actions', render: (row) => (
+            <div className="flex gap-2">
+                <button
+                    onClick={() => navigate(`/contracts/${row.contractID}/edit`)}
+                    className="text-blue-600 hover:text-blue-900 text-sm font-medium"
+                >
+                    Edit
+                </button>
+                <button
+                    onClick={() => handleDelete(row.contractID)}
+                    className="text-red-600 hover:text-red-900 text-sm font-medium"
+                >
+                    Delete
+                </button>
+            </div>
         )}
     ];
 
-    return <DataTable title="Employment Contracts" columns={columns} data={contracts} loading={loading} />;
+    return (
+        <DataTable 
+            title="Employment Contracts" 
+            columns={columns} 
+            data={contracts} 
+            loading={loading} 
+            onAdd={() => navigate('/contracts/new')}
+        />
+    );
 };
 
 export default Contracts;

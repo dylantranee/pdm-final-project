@@ -1,7 +1,29 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
+import api from '../api/axios';
 
 const Dashboard = () => {
+    const [stats, setStats] = useState({
+        totalEmployees: 0,
+        activeContracts: 0,
+        pendingPayrolls: 0
+    });
+    const [loading, setLoading] = useState(true);
+
+    useEffect(() => {
+        const fetchStats = async () => {
+            try {
+                const response = await api.get('/dashboard/stats');
+                setStats(response.data);
+            } catch (error) {
+                console.error("Error fetching dashboard stats:", error);
+            } finally {
+                setLoading(false);
+            }
+        };
+        fetchStats();
+    }, []);
+
     const quickActions = [
         { 
             label: 'Run Payroll', 
@@ -65,17 +87,23 @@ const Dashboard = () => {
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                     <div className="bg-white p-6 rounded-xl shadow-sm border border-slate-200">
                         <h3 className="text-lg font-semibold text-slate-700">Total Employees</h3>
-                        <p className="text-3xl font-bold text-accent mt-2">--</p>
+                        <p className="text-3xl font-bold text-accent mt-2">
+                            {loading ? '--' : stats.totalEmployees}
+                        </p>
                         <p className="text-sm text-slate-500 mt-1">Active employees</p>
                     </div>
                     <div className="bg-white p-6 rounded-xl shadow-sm border border-slate-200">
                         <h3 className="text-lg font-semibold text-slate-700">Active Contracts</h3>
-                        <p className="text-3xl font-bold text-accent mt-2">--</p>
+                        <p className="text-3xl font-bold text-accent mt-2">
+                            {loading ? '--' : stats.activeContracts}
+                        </p>
                         <p className="text-sm text-slate-500 mt-1">Current contracts</p>
                     </div>
                     <div className="bg-white p-6 rounded-xl shadow-sm border border-slate-200">
                         <h3 className="text-lg font-semibold text-slate-700">Pending Payrolls</h3>
-                        <p className="text-3xl font-bold text-accent mt-2">--</p>
+                        <p className="text-3xl font-bold text-accent mt-2">
+                            {loading ? '--' : stats.pendingPayrolls}
+                        </p>
                         <p className="text-sm text-slate-500 mt-1">Awaiting processing</p>
                     </div>
                 </div>

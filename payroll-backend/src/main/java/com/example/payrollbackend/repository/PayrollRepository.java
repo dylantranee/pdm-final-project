@@ -6,4 +6,5 @@ import org.springframework.stereotype.Repository;
 
 @Repository
 public interface PayrollRepository extends JpaRepository<Payroll, Integer> {
+	long countByNetPayIsNull();
 }

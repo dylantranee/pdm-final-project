@@ -7,6 +7,7 @@
 /Users/dylantran/Documents/dev/pdm-final-project/payroll-backend/src/main/java/com/example/payrollbackend/repository/PayrollRepository.java
 /Users/dylantran/Documents/dev/pdm-final-project/payroll-backend/src/main/java/com/example/payrollbackend/repository/DepartmentRepository.java
 /Users/dylantran/Documents/dev/pdm-final-project/payroll-backend/src/main/java/com/example/payrollbackend/controller/DepartmentController.java
+/Users/dylantran/Documents/dev/pdm-final-project/payroll-backend/src/main/java/com/example/payrollbackend/controller/DashboardController.java
 /Users/dylantran/Documents/dev/pdm-final-project/payroll-backend/src/main/java/com/example/payrollbackend/repository/EarningTypeRepository.java
 /Users/dylantran/Documents/dev/pdm-final-project/payroll-backend/src/main/java/com/example/payrollbackend/model/DeductionType.java
 /Users/dylantran/Documents/dev/pdm-final-project/payroll-backend/src/main/java/com/example/payrollbackend/model/Payment.java
@@ -25,6 +26,7 @@
 /Users/dylantran/Documents/dev/pdm-final-project/payroll-backend/src/main/java/com/example/payrollbackend/repository/PaymentRepository.java
 /Users/dylantran/Documents/dev/pdm-final-project/payroll-backend/src/main/java/com/example/payrollbackend/repository/PayrollPeriodRepository.java
 /Users/dylantran/Documents/dev/pdm-final-project/payroll-backend/src/main/java/com/example/payrollbackend/service/PayrollService.java
+/Users/dylantran/Documents/dev/pdm-final-project/payroll-backend/src/main/java/com/example/payrollbackend/dto/DashboardStatsDTO.java
 /Users/dylantran/Documents/dev/pdm-final-project/payroll-backend/src/main/java/com/example/payrollbackend/service/DeductionTypeService.java
 /Users/dylantran/Documents/dev/pdm-final-project/payroll-backend/src/main/java/com/example/payrollbackend/model/PayrollDeductionId.java
 /Users/dylantran/Documents/dev/pdm-final-project/payroll-backend/src/main/java/com/example/payrollbackend/controller/DeductionTypeController.java

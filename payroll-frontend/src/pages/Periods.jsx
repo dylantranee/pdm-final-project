@@ -1,8 +1,10 @@
 import React, { useEffect, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import api from '../api/axios';
 import EnhancedDataTable from '../components/EnhancedDataTable';
 
 const Periods = () => {
+    const navigate = useNavigate();
     const [periods, setPeriods] = useState([]);
     const [loading, setLoading] = useState(true);
 
@@ -19,6 +21,18 @@ const Periods = () => {
         };
         fetchPeriods();
     }, []);
+
+    const handleDelete = async (id) => {
+        if (window.confirm('Are you sure you want to delete this period?')) {
+            try {
+                await api.delete(`/periods/${id}`);
+                setPeriods(periods.filter((p) => p.periodID !== id));
+            } catch (error) {
+                console.error('Error deleting period:', error);
+                alert('Failed to delete period.');
+            }
+        }
+    };
 
     const columns = [
         {
@@ -53,9 +67,38 @@ const Periods = () => {
             ),
             enableSorting: true,
         },
+        {
+            id: 'actions',
+            header: 'Actions',
+            cell: ({ row }) => (
+                <div className="flex gap-2">
+                    <button
+                        onClick={() => navigate(`/periods/${row.original.periodID}/edit`)}
+                        className="text-blue-600 hover:text-blue-900 text-sm font-medium"
+                    >
+                        Edit
+                    </button>
+                    <button
+                        onClick={() => handleDelete(row.original.periodID)}
+                        className="text-red-600 hover:text-red-900 text-sm font-medium"
+                    >
+                        Delete
+                    </button>
+                </div>
+            ),
+            enableSorting: false,
+        },
     ];
 
-    return <EnhancedDataTable title="Payroll Periods" columns={columns} data={periods} loading={loading} />;
+    return (
+        <EnhancedDataTable 
+            title="Payroll Periods" 
+            columns={columns} 
+            data={periods} 
+            loading={loading} 
+            onAdd={() => navigate('/periods/new')}
+        />
+    );
 };
 
 export default Periods;

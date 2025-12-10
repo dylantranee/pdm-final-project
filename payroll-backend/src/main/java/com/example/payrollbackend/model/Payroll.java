@@ -30,6 +30,9 @@ public class Payroll {
 	@Column(name = "netPay")
 	private BigDecimal netPay;
 
+	@Column(name = "status")
+	private String status;
+
 	public BigDecimal getGrossPay() {
 		return grossPay;
 	}
@@ -52,6 +55,14 @@ public class Payroll {
 
 	public void setNetPay(BigDecimal netPay) {
 		this.netPay = netPay;
+	}
+
+	public String getStatus() {
+		return status;
+	}
+
+	public void setStatus(String status) {
+		this.status = status;
 	}
 
 	public Integer getPayrollID() {

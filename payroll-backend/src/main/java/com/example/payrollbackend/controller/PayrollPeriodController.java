@@ -33,6 +33,16 @@ public class PayrollPeriodController {
 		return service.savePeriod(period);
 	}
 
+	@PutMapping("/{id}")
+	public ResponseEntity<PayrollPeriod> updatePeriod(@PathVariable Integer id, @RequestBody PayrollPeriod period) {
+		return service.getPeriodById(id)
+				.map(existing -> {
+					period.setPeriodID(id);
+					return ResponseEntity.ok(service.savePeriod(period));
+				})
+				.orElse(ResponseEntity.notFound().build());
+	}
+
 	@DeleteMapping("/{id}")
 	public ResponseEntity<Void> deletePeriod(@PathVariable Integer id) {
 		service.deletePeriod(id);

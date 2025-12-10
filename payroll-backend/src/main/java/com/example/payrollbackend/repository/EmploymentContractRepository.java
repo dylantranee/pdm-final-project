@@ -6,4 +6,5 @@ import org.springframework.stereotype.Repository;
 
 @Repository
 public interface EmploymentContractRepository extends JpaRepository<EmploymentContract, Integer> {
+	long countByStatus(String status);
 }
